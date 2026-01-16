@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>iStratgo - System Maintenance</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #87ceeb 0%, #4a90e2 100%);
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+        position: relative;
+      }
+
+      /* Animated background circles */
+      .bg-animation {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        z-index: 0;
+      }
+
+      .circle {
+        position: absolute;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.1);
+        animation: float 20s infinite ease-in-out;
+      }
+
+      .circle:nth-child(1) {
+        width: 80px;
+        height: 80px;
+        top: 10%;
+        left: 20%;
+        animation-delay: 0s;
+      }
+
+      .circle:nth-child(2) {
+        width: 120px;
+        height: 120px;
+        top: 70%;
+        left: 80%;
+        animation-delay: 2s;
+      }
+
+      .circle:nth-child(3) {
+        width: 60px;
+        height: 60px;
+        top: 40%;
+        left: 10%;
+        animation-delay: 4s;
+      }
+
+      .circle:nth-child(4) {
+        width: 100px;
+        height: 100px;
+        top: 20%;
+        left: 70%;
+        animation-delay: 1s;
+      }
+
+      .circle:nth-child(5) {
+        width: 90px;
+        height: 90px;
+        top: 60%;
+        left: 30%;
+        animation-delay: 3s;
+      }
+
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0) translateX(0);
+        }
+        25% {
+          transform: translateY(-30px) translateX(30px);
+        }
+        50% {
+          transform: translateY(-60px) translateX(-20px);
+        }
+        75% {
+          transform: translateY(-30px) translateX(-40px);
+        }
+      }
+
+      .container {
+        background: white;
+        border-radius: 20px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        padding: 60px 40px;
+        max-width: 700px;
+        width: 100%;
+        text-align: center;
+        position: relative;
+        z-index: 1;
+        animation: slideIn 0.6s ease-out;
+      }
+
+      @keyframes slideIn {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .logo {
+        width: 200px;
+        height: auto;
+        margin-bottom: 30px;
+        animation: pulse 2s infinite ease-in-out;
+      }
+
+      @keyframes pulse {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.05);
+        }
+      }
+
+      .gear-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin: 30px 0;
+        height: 100px;
+      }
+
+      .gear {
+        width: 60px;
+        height: 60px;
+        border: 5px solid #e74c3c;
+        border-radius: 50%;
+        position: relative;
+        animation: rotate 3s linear infinite;
+      }
+
+      .gear::before,
+      .gear::after {
+        content: "";
+        position: absolute;
+        background: #e74c3c;
+      }
+
+      .gear::before {
+        width: 70px;
+        height: 8px;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+      }
+
+      .gear::after {
+        width: 8px;
+        height: 70px;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+      }
+
+      .gear:nth-child(2) {
+        margin-left: -20px;
+        animation-direction: reverse;
+        border-color: #2c3e50;
+      }
+
+      .gear:nth-child(2)::before,
+      .gear:nth-child(2)::after {
+        background: #2c3e50;
+      }
+
+      @keyframes rotate {
+        from {
+          transform: rotate(0deg);
+        }
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      h1 {
+        color: #333;
+        font-size: 2.5em;
+        margin-bottom: 20px;
+        font-weight: 700;
+      }
+
+      .subtitle {
+        color: #666;
+        font-size: 1.2em;
+        margin-bottom: 30px;
+        line-height: 1.6;
+      }
+
+      .maintenance-time {
+        background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+        color: white;
+        padding: 20px 30px;
+        border-radius: 10px;
+        margin: 30px 0;
+        font-size: 1.1em;
+        box-shadow: 0 5px 15px rgba(231, 76, 60, 0.3);
+      }
+
+      .maintenance-time strong {
+        font-size: 1.3em;
+        display: block;
+        margin-top: 10px;
+      }
+
+      .info-section {
+        margin-top: 40px;
+        padding-top: 30px;
+        border-top: 2px solid #f0f0f0;
+      }
+
+      .info-card {
+        background: #f8f9fa;
+        padding: 20px;
+        border-radius: 10px;
+        margin: 15px 0;
+        text-align: left;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+      }
+
+      .info-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+      }
+
+      .info-card h3 {
+        color: #4a90e2;
+        margin-bottom: 10px;
+        font-size: 1.2em;
+      }
+
+      .info-card p {
+        color: #555;
+        line-height: 1.6;
+      }
+
+      .info-card a {
+        color: #e74c3c;
+        text-decoration: none;
+        font-weight: 600;
+        transition: color 0.3s ease;
+      }
+
+      .info-card a:hover {
+        color: #4a90e2;
+        text-decoration: underline;
+      }
+
+      .contact-info {
+        margin-top: 30px;
+        color: #777;
+        font-size: 0.95em;
+      }
+
+      .loading-bar {
+        width: 100%;
+        height: 4px;
+        background: #e0e0e0;
+        border-radius: 2px;
+        margin-top: 30px;
+        overflow: hidden;
+      }
+
+      .loading-progress {
+        height: 100%;
+        background: linear-gradient(90deg, #4a90e2, #e74c3c);
+        animation: loading 2s ease-in-out infinite;
+      }
+
+      @keyframes loading {
+        0% {
+          width: 0%;
+        }
+        50% {
+          width: 100%;
+        }
+        100% {
+          width: 0%;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .container {
+          padding: 40px 25px;
+        }
+
+        h1 {
+          font-size: 2em;
+        }
+
+        .subtitle {
+          font-size: 1em;
+        }
+
+        .logo {
+          width: 150px;
+        }
+
+        .gear {
+          width: 50px;
+          height: 50px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="bg-animation">
+      <div class="circle"></div>
+      <div class="circle"></div>
+      <div class="circle"></div>
+      <div class="circle"></div>
+      <div class="circle"></div>
+    </div>
+
+    <div class="container">
+      <img
+        src="https://www.istratgo.com/assets/website-logo.png"
+        alt="iStratgo - Performance Management and Strategic Planning Solutions"
+        class="logo"
+        onerror="this.style.display='none'; document.getElementById('text-logo').style.display='block';"
+      />
+      <div
+        id="text-logo"
+        style="
+          display: none;
+          font-size: 2.5em;
+          font-weight: bold;
+          color: #4a90e2;
+          margin-bottom: 30px;
+        "
+      >
+        iStratgo
+      </div>
+
+      <div class="gear-container">
+        <div class="gear"></div>
+        <div class="gear"></div>
+      </div>
+
+      <h1>System Under Maintenance</h1>
+      <p class="subtitle">
+        We're currently performing scheduled maintenance on our scorecard system
+        to enhance your experience. We appreciate your patience and
+        understanding.
+      </p>
+
+      <div class="maintenance-time">
+        Expected to be back online (even sooner if possible) on:
+        <strong>January 17, 2026 at 2:00 AM SAST</strong>
+      </div>
+
+      <div class="loading-bar">
+        <div class="loading-progress"></div>
+      </div>
+
+      <div class="info-section">
+        <div class="info-card">
+          <h3>🌐 Visit Our Main Website</h3>
+          <p>
+            Learn more about iStratgo's comprehensive solutions for performance
+            management and strategic planning at
+            <a href="https://www.istratgo.com" target="_blank"
+              >www.istratgo.com</a
+            >
+          </p>
+        </div>
+
+        <div class="info-card">
+          <h3>🎯 Try Our Recruitment Solution</h3>
+          <p>
+            Looking to streamline your hiring process? Check out our recruitment
+            management system at
+            <a href="https://recruitment.istratgo.com" target="_blank"
+              >recruitment.istratgo.com</a
+            >
+          </p>
+        </div>
+
+        <div class="info-card">
+          <h3>🔗 Did You Know?</h3>
+          <p>
+            iStratgo has seamless integrations with third-party payroll systems
+            including
+            <strong>Sage 300 People</strong> and <strong>Greatsoft</strong>,
+            making data synchronization effortless and accurate.
+          </p>
+        </div>
+      </div>
+
+      <div class="contact-info">
+        <p>If you need urgent assistance, please contact our support team.</p>
+        <p>Thank you for choosing iStratgo!</p>
+      </div>
+    </div>
+
+    <script>
+      // Update the countdown dynamically (optional enhancement)
+      function updateCountdown() {
+        const maintenanceEnd = new Date("2026-01-17T02:00:00-05:00");
+        const now = new Date();
+        const diff = maintenanceEnd - now;
+
+        if (diff > 0) {
+          const hours = Math.floor(diff / (1000 * 60 * 60));
+          const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+          const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+          // You can uncomment this to show a live countdown
+          // document.querySelector('.maintenance-time strong').textContent =
+          //     `${hours}h ${minutes}m ${seconds}s`;
+        }
+      }
+
+      // Update every second (commented out by default)
+      // setInterval(updateCountdown, 1000);
+
+      // Add subtle parallax effect to background circles
+      document.addEventListener("mousemove", (e) => {
+        const circles = document.querySelectorAll(".circle");
+        const x = e.clientX / window.innerWidth;
+        const y = e.clientY / window.innerHeight;
+
+        circles.forEach((circle, index) => {
+          const speed = (index + 1) * 10;
+          circle.style.transform = `translate(${x * speed}px, ${y * speed}px)`;
+        });
+      });
+    </script>
+  </body>
+</html>
